@@ -1,0 +1,9 @@
+Synthetic SFT lifted factual scores by over 1.2 points.
+
+- Factual plausibility: Untrained control 3.30 / 5, Filtered strategy SFT 4.67 / 5 (+1.37)
+- Correctness: Untrained control 3.03 / 5, Filtered strategy SFT 4.31 / 5 (+1.28)
+- Overall average: Untrained control 3.85 / 5, Filtered strategy SFT 4.70 / 5 (+0.85)
+- Coherence: Untrained control 4.55 / 5, Filtered strategy SFT 4.98 / 5 (+0.43)
+- Instruction following: Untrained control 4.52 / 5, Filtered strategy SFT 4.84 / 5 (+0.32)
+- Scores are 1–5 from Gemini 3.5 Flash on 60 held-out questions (single run, 135 training pairs).
+- Back-translation SFT (36 pairs) tied on overall average at 4.70.

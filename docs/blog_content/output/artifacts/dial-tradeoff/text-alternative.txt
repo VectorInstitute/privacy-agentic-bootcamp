@@ -1,0 +1,5 @@
+Why can't you maximize fidelity and privacy (or tail diversity) at the same time?
+
+1. Privacy & diversity first: Regime: Privacy & diversity first; Fidelity emphasis: 20%; Leakage / clone pressure: 12; Distribution drift: 48
+2. Balanced compromise: Regime: Balanced compromise; Fidelity emphasis: 50%; Leakage / clone pressure: 30; Distribution drift: 30
+3. Fidelity first: Regime: Fidelity first; Fidelity emphasis: 85%; Leakage / clone pressure: 51; Distribution drift: 9.00

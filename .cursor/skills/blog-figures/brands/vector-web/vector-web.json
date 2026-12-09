@@ -1,0 +1,196 @@
+{
+  "name": "vector-web",
+  "note": "Web-surface companion to brands/vector.json. Values transcribed from Vector Institute's published theme bundle (assets/js/script.js, assets/css/style.css) and the AI Engineering landing page hero, August 2026. brands/vector.json stays the source of truth for palette and type; this file adds only what the print/DOCX path has no concept of: motion, generative grounds, and the pixel motif.",
+  "source": {
+    "theme_js": "https://vectorinstitute.ai/wp-content/themes/vector-institute-theme-v2/assets/js/script.js",
+    "theme_css": "https://vectorinstitute.ai/wp-content/themes/vector-institute-theme-v2/assets/css/style.css",
+    "hero_example": "https://vectorinstitute.ai/research-talent/ai-engineering/"
+  },
+  "fluid_gradient": {
+    "implementation": "web/kit/header/ground.js",
+    "technique": "WebGL fragment shader; 4-octave value-noise fBm through a two-stage domain warp, colour mixed by smoothstep(0.1, 0.6, warp), plus a per-frame hash grain at 0.0375 amplitude",
+    "cycle_seconds": 108,
+    "theme_defaults": {
+      "color_a": "#EB088A",
+      "color_b": "#313CFF"
+    },
+    "landing_page_pair": {
+      "color_a": "#8A25C9",
+      "color_b": "#03BFDC"
+    },
+    "approved_pairs": [
+      {
+        "name": "signature",
+        "a": "#EB088A",
+        "b": "#313CFF",
+        "use": "default; the theme's own fallback pair"
+      },
+      {
+        "name": "aieng",
+        "a": "#8A25C9",
+        "b": "#03BFDC",
+        "use": "AI Engineering landing page; use for AI Eng posts"
+      },
+      {
+        "name": "deep",
+        "a": "#313CFF",
+        "b": "#8A25C9",
+        "use": "systems / infrastructure subjects"
+      },
+      {
+        "name": "warm",
+        "a": "#FF008C",
+        "b": "#FF9E00",
+        "use": "evaluation / results subjects; use sparingly"
+      }
+    ],
+    "rules": [
+      "Never sample more than two hues. The shader's legibility comes from a single mix axis.",
+      "Under prefers-reduced-motion, draw one frame at t=31s and stop. Do not loop.",
+      "Without WebGL, fall back to linear-gradient(135deg, a, b). Never leave the element transparent."
+    ]
+  },
+  "pixel_lattice": {
+    "implementation": "web/kit/header/fields/lattice.js",
+    "technique": "Axis-aligned squares on a fixed lattice, composited over the gradient with mix-blend-mode: soft-light",
+    "cell_px": {
+      "hero": 50,
+      "modal": 34
+    },
+    "inset_ratio": 0.12,
+    "blend_mode": "soft-light",
+    "fill": "#FFFFFF",
+    "seed_grid": {
+      "cols": 13,
+      "rows": 8
+    },
+    "seed_cells": [
+      [
+        0,
+        6
+      ],
+      [
+        1,
+        7
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        2,
+        6
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        3,
+        7
+      ],
+      [
+        4,
+        2
+      ],
+      [
+        4,
+        4
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        5,
+        0
+      ],
+      [
+        5,
+        3
+      ],
+      [
+        5,
+        4
+      ],
+      [
+        5,
+        6
+      ],
+      [
+        6,
+        1
+      ],
+      [
+        7,
+        2
+      ],
+      [
+        7,
+        5
+      ],
+      [
+        7,
+        7
+      ],
+      [
+        8,
+        4
+      ],
+      [
+        8,
+        6
+      ],
+      [
+        8,
+        7
+      ],
+      [
+        9,
+        3
+      ],
+      [
+        9,
+        4
+      ],
+      [
+        9,
+        7
+      ],
+      [
+        10,
+        3
+      ],
+      [
+        10,
+        5
+      ],
+      [
+        11,
+        4
+      ],
+      [
+        12,
+        5
+      ]
+    ],
+    "seed_note": "28 cells, transcribed from the AI Engineering hero SVG (650x400 viewBox, 50px cells), sorted by column then row. On the live site this pattern is static. Treating it as an automaton seed is this project's extension, not the theme's behaviour. Count is load-bearing: verify len(seed_cells) == 28 after any edit.",
+    "rules": [
+      "The lattice is a ground, never a figure. It carries no data the reader must read.",
+      "Under prefers-reduced-motion, render generation 0 and stop.",
+      "Keep it behind the scrim. If a headline needs a text-shadow to survive it, the lattice is too bright."
+    ]
+  },
+  "scrim": {
+    "note": "The theme's hero has no scrim; headlines sit directly on the gradient. Any hero carrying more than ~8 words needs one. The bottom stop is the load-bearing half: the headline sits in that band. Measured at 14.3:1 with the previous .72 stop against a 4.5 floor, so the wash was doing far more darkening than legibility needed and flattened the lower third of the banner into a dead band. The ramp now starts at 58% and ends at .60, which keeps the dark under the type instead of over the picture. Re-measure if the gradient pair changes.",
+    "css": "linear-gradient(180deg, rgba(8,6,24,.34) 0%, rgba(8,6,24,0) 34%, rgba(8,6,24,0) 58%, rgba(8,6,24,.60) 100%)"
+  },
+  "motion": {
+    "reveal": "The theme animates blocks in with GSAP ScrollTrigger: opacity 0 -> 1 and y 50 -> 0 over 0.8s, once, on enter. Match this easing and duration for any scroll-linked figure so embedded work does not read as foreign.",
+    "reduced_motion": "Every generative surface must have a defined terminal frame that stands alone. This is a build requirement, not a fallback."
+  }
+}

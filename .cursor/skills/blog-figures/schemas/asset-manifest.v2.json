@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Asset manifest, version 2",
+  "description": "Written by blog-figures build, read by blog-handoff package. Every path is relative to the directory holding the manifest.",
+  "type": "object",
+  "required": ["manifest_version", "generator", "generated", "publication", "manuscript", "header", "artifacts"],
+  "properties": {
+    "manifest_version": {"const": 2},
+    "generator": {"type": "string", "description": "Tool and version that wrote the file."},
+    "generated": {"type": "string", "description": "ISO 8601 timestamp."},
+    "publication": {
+      "type": "object",
+      "required": ["title", "date"],
+      "properties": {
+        "title": {"type": "string"},
+        "date": {"type": "string"},
+        "byline": {"type": "string"},
+        "category": {"type": "string"},
+        "standfirst": {"type": "string"}
+      }
+    },
+    "manuscript": {"$ref": "#/$defs/asset"},
+    "header": {
+      "description": "The banner, or null when the post declares none.",
+      "oneOf": [
+        {"type": "null"},
+        {
+          "type": "object",
+          "required": ["assets"],
+          "properties": {
+            "assets": {
+              "type": "object",
+              "propertyNames": {"enum": ["poster", "poster_webp", "html", "text"]},
+              "additionalProperties": {"$ref": "#/$defs/asset"}
+            }
+          }
+        }
+      ]
+    },
+    "artifacts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "figure", "status", "caption", "alt", "assets"],
+        "properties": {
+          "id": {"type": "string"},
+          "figure": {"type": ["integer", "null"], "description": "Figure number in manuscript order; null when planned."},
+          "form": {"type": "string"},
+          "role": {"type": "string"},
+          "status": {"enum": ["build", "planned", "external"]},
+          "question": {"type": "string"},
+          "caption": {"type": "string"},
+          "alt": {"type": "string"},
+          "placement_note": {"type": "string"},
+          "evidence": {"type": "object"},
+          "states": {"type": "array"},
+          "authoritative": {"enum": ["still", "animation", "component"]},
+          "assets": {
+            "type": "object",
+            "propertyNames": {"enum": ["still", "vector", "animation", "component", "text"]},
+            "additionalProperties": {"$ref": "#/$defs/asset"}
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "asset": {
+      "type": "object",
+      "required": ["path"],
+      "properties": {
+        "path": {"type": "string"},
+        "sha256": {"type": ["string", "null"]},
+        "bytes": {"type": ["integer", "null"]}
+      }
+    }
+  }
+}

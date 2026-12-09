@@ -1,0 +1,47 @@
+{
+  "name": "aieng-header",
+  "note": "Figure companion to the post's generative header. The figures carry the same identity as the banner: the AI Engineering fluid gradient (#8A25C9 -> #03BFDC) as the ground, the pixel lattice from the landing page composited over it, the header scrim for text legibility, and ink surfaces for the chrome. The brand magenta carries the selected state across every figure, so the colour a reader is asked to look at is the primary brand colour rather than a third accent. text.inverse is the ground ink rather than the dark teal that paired with cyan: on #EB088A it reaches 4.7:1, where the teal sat at 3.7:1 and failed AA for body sizes. The web block is inherited from vector-web so the header itself renders unchanged; this file only re-keys the palette and tokens that figure renderers read.",
+  "palette": {
+    "pink": "#EB088A",
+    "blue": "#6C79FF",
+    "purple": "#8A25C9",
+    "cyan": "#03BFDC",
+    "amber": "#FFB84D",
+    "lime": "#CFF933",
+    "green": "#2EE6A8",
+    "red": "#E8553A",
+    "black": "#000000",
+    "white": "#FFFFFF",
+    "ink": "#0B0920",
+    "gray": "#B4B2CB",
+    "card": "#171338"
+  },
+  "tokens": {
+    "surface.page": "#0B0920",
+    "surface.card": "#171338",
+    "surface.selected": "#EB088A",
+    "surface.muted": "#1D1940",
+    "text.primary": "#FFFFFF",
+    "text.secondary": "#B4B2CB",
+    "text.inverse": "#080618",
+    "line.rule": "#3B3665",
+    "line.strong": "#FFFFFF",
+    "accent.primary": "#03BFDC",
+    "accent.secondary": "#FFFFFF",
+    "accent.support": "#8A25C9",
+    "evidence.measured": "#2EE6A8",
+    "evidence.sourced": "#6C79FF",
+    "evidence.illustrative": "#FFB84D",
+    "text.accent": "#8FEBFA",
+    "text.accent.secondary": "#E6E6FF",
+    "text.accent.support": "#D9B3F7",
+    "ground.enabled": "1",
+    "ground.a": "#8A25C9",
+    "ground.b": "#03BFDC",
+    "ground.ink": "#080618"
+  },
+  "web": "vector-web/vector-web.json",
+  "fonts": {
+    "docx": "Open Sans"
+  }
+}

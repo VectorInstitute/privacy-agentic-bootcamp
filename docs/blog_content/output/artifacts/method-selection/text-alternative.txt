@@ -1,0 +1,11 @@
+Match your starting data and bottleneck to a method.
+
+- Starting data Almost none, Primary bottleneck Evaluation & testing: Generator chain + replay gate. Generate backward from verifiable ground truth (DB rows, tools, policy) and verify every task by code replay. Evidence: Case study 1 (Agent benchmark)
+- Starting data Almost none, Primary bottleneck Rare cases & format: Constrained chain + rubric judge. Decompose into personas and constraints, ground in domain schemas, and verify with self-consistency and experts. Evidence: Section 1.7 & 1.8
+- Starting data Almost none, Primary bottleneck Privacy & sharing: Schema-driven proxy. Without real records to protect, synthesize from domain rules and validate physical bounds and schema invariants. Evidence: Section 1.7
+- Starting data Partial or wrong form, Primary bottleneck Evaluation & testing: Hold out passages, test first. Split source documents before generating, build a failure-mode test set, and score with a fixed judge. Evidence: Case study 4 (SLM alignment)
+- Starting data Partial or wrong form, Primary bottleneck Rare cases & format: Edit real data + multi-signal gate. Keep real context fixed, vary the rare object or format, and gate with soft VLM scores plus hard box rules. Evidence: Case study 3 (Rare-case images)
+- Starting data Partial or wrong form, Primary bottleneck Privacy & sharing: Redact & transform + privacy audit. Strip identifiers, transform format or style, and audit outputs with nearest-neighbor distance and leakage checks. Evidence: Section 1.7 & 1.8
+- Starting data Full real dataset, Primary bottleneck Evaluation & testing: Stratified holdout + stress tests. Freeze a real test split first, then synthesize targeted edge-case perturbations to probe failure modes. Evidence: Section 1.8
+- Starting data Full real dataset, Primary bottleneck Rare cases & format: Conditional sampling on tail classes. Train an in-domain generator and oversample rare strata, checking class balance and downstream utility on real data. Evidence: Section 1.7
+- Starting data Full real dataset, Primary bottleneck Privacy & sharing: Train generator + TSTR & MIA. Fit a purpose-built model (e.g., tabular diffusion), score fidelity and TSTR utility, and red-team with membership inference. Evidence: Case study 2 (Tabular synthesis)

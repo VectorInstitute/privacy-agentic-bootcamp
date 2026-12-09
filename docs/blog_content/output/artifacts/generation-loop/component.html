@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The five-step synthetic data loop</title>
+<style>
+body{margin:0;}
+.visually-hidden{position:absolute;width:1px;height:1px;margin:-1px;padding:0;
+  overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;}
+</style>
+</head>
+<body>
+<main>
+<h1 class="visually-hidden">The five-step synthetic data loop</h1>
+<artifact-choice data-artifact-choice></artifact-choice>
+</main>
+<script type="application/json" id="artifact-data">{"id": "generation-loop", "title": "The five-step synthetic data loop", "eyebrow": "", "question": "What are the five steps of a synthetic data pipeline, and where is the value actually created?", "evidenceLabel": "Illustrative system design", "layout": "stages", "rows": [], "columns": [], "options": [{"id": "define", "row": "", "column": "", "headline": "1. Define", "sub": "Start here", "label": "Define", "body": "Decide what downstream decision the data will support, what success metric you will measure, and whether you have real, adjacent, or no reference data.", "evidence": ""}, {"id": "generate", "row": "", "column": "", "headline": "2. Generate", "sub": "1 of 5 steps", "label": "Generate", "body": "Match the method to your starting data—train a generator when you have plenty of real rows, or decompose into a grounded chain when you have almost none.", "evidence": ""}, {"id": "filter", "row": "", "column": "", "headline": "3. Filter", "sub": "Cheap gate", "label": "Filter", "body": "Run cheap, deterministic rules, schema checks, replay verifiers, or calibrated judges before paying for expensive downstream evaluation.", "evidence": ""}, {"id": "evaluate", "row": "", "column": "", "headline": "4. Evaluate", "sub": "Feeds back", "label": "Evaluate", "body": "Measure fidelity, diversity, privacy, and downstream utility on a fixed held-out test set. Feed failures back into generator design.", "evidence": ""}, {"id": "scale", "row": "", "column": "", "headline": "5. Scale", "sub": "Do this last", "label": "Scale", "body": "Scale to a target count of accepted samples rather than raw attempts, tracking efficiency as cost per useful sample.", "evidence": ""}], "defaultState": "define", "summary": "The five-step synthetic data loop.\n\n1. Define: Set the downstream task and inventory your seed data. Decide what downstream decision the data will support, what success metric you will measure, and whether you have real, adjacent, or no reference data.\n2. Generate: Choose the method and build a chain of generators. Match the method to your starting data—train a generator when you have plenty of real rows, or decompose into a grounded chain when you have almost none.\n3. Filter: Drop obviously bad samples with automated gates. Run cheap, deterministic rules, schema checks, replay verifiers, or calibrated judges before paying for expensive downstream evaluation.\n4. Evaluate: Score the dataset on the dials your task needs. Measure fidelity, diversity, privacy, and downstream utility on a fixed held-out test set. Feed failures back into generator design.\n5. Scale: Generate at volume only after evaluation passes. Scale to a target count of accepted samples rather than raw attempts, tracking efficiency as cost per useful sample."}</script>
+<script type="application/json" id="artifact-tokens">{"page": "#FFFFFF", "card": "#F5F5F5", "mutedBg": "#EDEDED", "text": "#222222", "muted": "#666666", "rule": "#D8D8D8", "accent": "#EB088A", "accent2": "#313CFF", "accentText": "#C40072", "accent2Text": "#313CFF", "focus": "#313CFF", "groundA": "#FFFFFF", "groundB": "#FFFFFF", "lattice": "none", "selectedBg": "#EB088A", "selectedText": "#000000"}</script>
+<script>var ArtifactChoice=(()=>{var b=Object.defineProperty;var z=Object.getOwnPropertyDescriptor;var A=Object.getOwnPropertyNames;var S=Object.prototype.hasOwnProperty;var C=(t,o)=>{for(var i in o)b(t,i,{get:o[i],enumerable:!0})},E=(t,o,i,s)=>{if(o&&typeof o=="object"||typeof o=="function")for(let d of A(o))!S.call(t,d)&&d!==i&&b(t,d,{get:()=>o[d],enumerable:!(s=z(o,d))||s.enumerable});return t};var L=t=>E(b({},"__esModule",{value:!0}),t);var B={};C(B,{mountChoice:()=>v});function y(){if(typeof window>"u"||window.parent===window)return;let t=0,o=()=>{let i=getComputedStyle(document.body),s=Math.ceil(document.body.scrollHeight+(parseFloat(i.marginTop)||0)+(parseFloat(i.marginBottom)||0));s!==t&&(t=s,window.parent.postMessage({type:"artifact:height",height:s},"*"))};o(),window.ResizeObserver&&new ResizeObserver(o).observe(document.body),window.addEventListener("load",o)}function O(t){return`
+    :host { display: block; container-type: inline-size; padding: 1.1rem;
+      border-radius: 14px; overflow: hidden;
+      font-family: "Open Sans", Lato, "Noto Sans", Helvetica, Arial, sans-serif;
+      color: ${t.text};
+      /* Flat, for the same reason the stills are: a corner-to-corner gradient
+         re-colours identical elements by position and collides with the very
+         accents the figure encodes with. */
+      background-image: ${t.lattice==="none"?"none":`url("${t.lattice}")`};
+      background-color: ${t.page}; }
+    * { box-sizing: border-box; }
+    .grid { display: grid; gap: .45rem; }
+    .rowlabel { font-size: .72rem; font-weight: 700; letter-spacing: .06em;
+      text-transform: uppercase; color: ${t.muted}; align-self: center; }
+    .collabel { font-size: .72rem; font-weight: 700; letter-spacing: .06em;
+      text-transform: uppercase; color: ${t.muted}; padding-left: .8rem; }
+    /* Flat tiles, not bordered boxes. The selection carries the colour; the
+       resting state is a quiet surface one step off the ground. */
+    button.cell { text-align: left; font: inherit; cursor: pointer;
+      border: 1px solid transparent; border-radius: 10px; padding: .65rem .8rem;
+      background: ${t.mutedBg}; color: ${t.text}; min-height: 3.8rem; }
+    button.cell:hover { border-color: ${t.accent}; }
+    button.cell[aria-pressed="true"] { background: ${t.selectedBg}; color: ${t.selectedText};
+      border-color: ${t.selectedBg}; }
+    button.cell:focus-visible { outline: 3px solid ${t.focus}; outline-offset: 2px; }
+    .cell .headline { font-weight: 700; font-size: .92rem; }
+    .cell .sub { font-size: .78rem; color: ${t.muted}; margin-top: .25rem; }
+    .cell .axis { display: none; font-size: .72rem; font-weight: 700;
+      letter-spacing: .04em; text-transform: uppercase; color: ${t.muted}; }
+    /* Same colour as the headline. At 12.5px this is small text and needs
+       4.5:1; hierarchy comes from size and weight, never from fading. */
+    button.cell[aria-pressed="true"] .sub,
+    button.cell[aria-pressed="true"] .axis { color: ${t.selectedText}; }
+    .stages { display: flex; flex-wrap: wrap; gap: .5rem; }
+    .stages button.cell { flex: 1 1 12rem; }
+    .panel { margin-top: .8rem; background: ${t.mutedBg};
+      border-radius: 10px; padding: 1rem 1.1rem; }
+    .panel h2 { margin: 0 0 .4rem; font-size: .95rem; color: ${t.accent2Text}; }
+    .panel p { margin: 0 0 .5rem; font-size: .95rem; line-height: 1.5; }
+    .panel .evidence { font-size: .82rem; color: ${t.muted}; margin: 0; }
+    footer { margin-top: .9rem; font-size: .78rem; color: ${t.muted}; }
+    @container (max-width: 640px) { .grid { grid-template-columns: 1fr !important; }
+      .rowlabel, .collabel { display: none; } .cell .axis { display: block; } }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important;
+      animation: none !important; } }
+  `}function r(t,o,i){let s=document.createElement(t);return o&&(s.className=o),i!==void 0&&(s.textContent=i),s}function v(t,o,i){let s=t.attachShadow({mode:"open"}),d=document.createElement("style");d.textContent=O(i);let u=r("div","artifact"),g=[],f=null,h=e=>{let n=r("button","cell");return n.type="button",n.dataset.stateId=e.id,n.setAttribute("aria-pressed","false"),e.axis&&n.append(r("span","axis",e.axis),r("br")),n.append(r("span","headline",e.headline)),e.sub&&n.append(r("br"),r("span","sub",e.sub)),n.addEventListener("click",()=>m(e.id)),n.addEventListener("keydown",a=>$(a,e.id)),g.push(n),n},w=()=>{let e=r("div");return e.setAttribute("aria-hidden","true"),e};if(o.layout==="grid"){let e=r("div","grid");e.style.gridTemplateColumns=`minmax(0,7rem) repeat(${o.columns.length}, minmax(0,1fr))`,e.append(w());for(let n of o.columns)e.append(r("div","collabel",n));for(let n of o.rows){e.append(r("div","rowlabel",n));for(let a of o.columns){let l=o.options.find(c=>c.row===n&&c.column===a);e.append(l?h(l):w())}}u.append(e)}else{let e=r("div","stages");for(let n of o.options)e.append(h(n));u.append(e)}let p=r("div","panel");p.setAttribute("role","region"),p.setAttribute("aria-live","polite"),u.append(p,r("footer","",o.evidenceLabel)),s.append(d,u);function $(e,n){let a=e.key==="ArrowRight"||e.key==="ArrowDown",l=e.key==="ArrowLeft"||e.key==="ArrowUp";if(!a&&!l)return;e.preventDefault();let c=o.options.map(k=>k.id);m(c[(c.indexOf(n)+(a?1:-1)+c.length)%c.length])}function m(e,{focus:n=!0}={}){let a=o.options.find(l=>l.id===e)||o.options[0];f=a.id;for(let l of g){let c=l.dataset.stateId===a.id;l.setAttribute("aria-pressed",c?"true":"false"),c&&n&&l.focus()}return p.replaceChildren(r("h2","",a.label),r("p","",a.body)),a.evidence&&p.append(r("p","evidence",a.evidence)),!0}m(o.defaultState||o.options[0].id,{focus:!1});let x={setArtifactState:e=>o.options.some(n=>n.id===e)?m(e,{focus:!1}):!1,resumeArtifact:()=>{},artifactSamples:()=>o.options.map(e=>({id:e.id,label:e.label})),artifactReadout:()=>{let e=o.options.find(n=>n.id===f);return e?{selected:e.label}:{}},artifactSummary:()=>{let e=o.options.find(n=>n.id===f);return e?`${e.label}. ${e.body}`:o.summary}};return Object.assign(window,x),t.dispatchEvent(new CustomEvent("artifact-ready",{bubbles:!0})),y(),x}if(typeof document<"u"){let t=()=>{let o=document.querySelector("[data-artifact-choice]"),i=document.getElementById("artifact-data"),s=document.getElementById("artifact-tokens");o&&i&&s&&v(o,JSON.parse(i.textContent),JSON.parse(s.textContent))};document.readyState==="loading"?document.addEventListener("DOMContentLoaded",t):t()}return L(B);})();
+</script>
+</body>
+</html>

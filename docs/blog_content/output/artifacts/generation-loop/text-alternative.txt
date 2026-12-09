@@ -1,0 +1,7 @@
+The five-step synthetic data loop.
+
+1. Define: Set the downstream task and inventory your seed data. Decide what downstream decision the data will support, what success metric you will measure, and whether you have real, adjacent, or no reference data.
+2. Generate: Choose the method and build a chain of generators. Match the method to your starting data—train a generator when you have plenty of real rows, or decompose into a grounded chain when you have almost none.
+3. Filter: Drop obviously bad samples with automated gates. Run cheap, deterministic rules, schema checks, replay verifiers, or calibrated judges before paying for expensive downstream evaluation.
+4. Evaluate: Score the dataset on the dials your task needs. Measure fidelity, diversity, privacy, and downstream utility on a fixed held-out test set. Feed failures back into generator design.
+5. Scale: Generate at volume only after evaluation passes. Scale to a target count of accepted samples rather than raw attempts, tracking efficiency as cost per useful sample.

@@ -1,0 +1,41 @@
+[project]
+name = "blog-figures"
+version = "0.1.0"
+description = "Design and build the figures and generative banner for an existing technical article, and write an asset manifest for blog-handoff"
+requires-python = ">=3.11"
+dependencies = [
+    "PyYAML>=6.0",
+    "Pillow>=10.0",
+    "python-docx>=1.1",
+    "mistune>=3.0",
+]
+
+[project.optional-dependencies]
+# pytest was installed in the venv but undeclared, so a fresh `uv sync` produced
+# an environment that could not run the suite.
+dev = ["pytest>=7.4"]
+
+[project.scripts]
+blog-figures = "blog_figures.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+# `brands` ships with the package: the token layer and the web block are data the
+# renderers read at runtime, not development fixtures.
+#
+# `web/` is deliberately not here. It resolves as a sibling of the package
+# (`cli.WEB_ROOT`), so relocating it into the wheel would break that lookup. The
+# skill is installed as a directory copy rather than a wheel, so `web/` travels
+# with it; `scripts/check-package.sh` fails if it is missing.
+packages = ["blog_figures", "brands"]
+
+[tool.pytest.ini_options]
+markers = [
+    "browser: drives a real browser; slow. Deselect with -m 'not browser'.",
+]
+
+[tool.ruff]
+line-length = 100

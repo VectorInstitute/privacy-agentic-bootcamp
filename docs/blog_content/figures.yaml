@@ -1,0 +1,347 @@
+manuscript: synthetic_data_blog.md
+publication:
+  title: Overcoming the data bottleneck with synthetic data
+  date: 2026-12-09
+  category: AI Engineering
+  standfirst: What we learned about generating, judging, and trusting synthetic data across 14 industry proofs of concept.
+brand: vector
+still_width: 2000
+
+header:
+  ground: {gradient: aieng}
+  field:
+    motif: lattice
+    seed: brand
+    cell: 8
+    rate: 6
+    warmup: 70
+    anchorCell: 54
+  targets:
+    - {shape: circle, at: [0.40, 0.44], r: 0.25, pulse: 0.012}
+    - {shape: circle, at: [0.76, 0.44], r: 0.25, pulse: -0.012, travel: {by: [-0.34, 0], period: 30}}
+  forces:
+    - {force: membrane, band: 1.1, wallGrow: 0.7, wallThin: 0.012, interiorDensity: 0.02, interiorRate: 0.1, outsidePrune: 0.35}
+  overlays:
+    - {mark: lens, of: [0, 1], opacity: 0.055}
+    - {mark: axis, at: 0.78, from: 0.32, to: 0.90, ticks: 5, track: 1}
+    - {mark: links, within: 11, degree: 3, opacity: 0.14}
+  reactive: [illuminate, reveal, write, parallax]
+  scrim: standard
+  size: [2000, 857]
+  title: none
+  alt: >-
+    A generative lattice banner showing two circular cellular membranes—representing
+    real and synthetic data distributions—slowly overlapping over a brand fluid
+    gradient, with a faint lens marking their intersection and a five-tick axis
+    tracking the moving distribution below.
+
+artifacts:
+  - id: generation-loop
+    form: stage-flow
+    role: anchor
+    status: external
+    question: What are the five steps of a synthetic data pipeline, and where is the value actually created?
+    caption: The five-step synthetic data generation and evaluation loop. Generation is only one step of five; evaluation results feed back into generation before scaling.
+    alt: >-
+      A five-stage horizontal flow diagram of the synthetic data loop:
+      (1) Define—set the downstream task and inventory your seed data;
+      (2) Generate—choose the method and build a chain of generators;
+      (3) Filter—drop obviously bad samples with automated gates;
+      (4) Evaluate—score the dataset on the dials your task needs;
+      (5) Scale—generate at volume only after evaluation passes.
+      A pink feedback arrow connects Evaluate (step 4) back to Generate (step 2),
+      labeled "Evaluation results feed back into generation."
+    evidence:
+      status: illustrative
+    placement_note: Replaces Figure 1 in Section 1.5 ("The loop"), immediately after "Across very different projects (text, tables, images, agents) we kept seeing the same five-step pattern."
+    content:
+      assets:
+        still: figures/generation_loop_with_feedback.png
+
+  - id: dial-tradeoff
+    form: component
+    role: anchor
+    status: build
+    question: Why can't you maximize fidelity and privacy (or tail diversity) at the same time?
+    caption: Turning up fidelity pulls against privacy and tail diversity. Drag the emphasis handle to see how prioritizing one dial raises the cost on the other.
+    alt: >-
+      An interactive trade-off figure comparing fidelity emphasis against privacy and
+      diversity risk across a continuous weight slider. At low fidelity weight, privacy
+      and tail coverage are protected while distribution fidelity lags; at balanced
+      weight, both dials sit in a middle zone; at high fidelity weight, distribution
+      match is high but leakage risk and seed cloning rise sharply.
+    evidence:
+      status: illustrative
+    placement_note: Replaces Figure 2 in Section 1.6 ("The dials"), immediately after the bullet list of dial tensions ("You can't max them all, because some of them pull against each other").
+    content:
+      stage: {width: 640, height: 340}
+      hint: Drag the handle left or right, or focus the figure and use the arrow keys to shift emphasis between privacy/diversity and fidelity.
+      params:
+        - id: fidelity_weight
+          label: Fidelity emphasis
+          min: 0.1
+          max: 0.9
+          value: 0.5
+          bind: {drag: x, keys: {step: 0.05, coarse: 0.15}}
+        - id: baseline_tension
+          label: Constraint tightness
+          min: 20
+          max: 100
+          value: 60
+          bind: {range: true}
+      model:
+        use: tradeoff
+        with: {a: baseline_tension, b: baseline_tension, weight: fidelity_weight}
+      readout:
+        - {id: regime, label: Regime, lead: true, of: balance, bands: [[0.35, Privacy & diversity first], [0.65, Balanced compromise], [1.01, Fidelity first]]}
+        - {id: fidelity_share, label: Fidelity emphasis, of: fidelity_weight, format: percent}
+        - {id: leakage_cost, label: Leakage / clone pressure, of: b_cost, format: number}
+        - {id: drift_cost, label: Distribution drift, of: a_cost, format: number}
+      draw:
+        - {mark: label, at: [70, 52], text: "PRIVACY & DIVERSITY", token: text.secondary, size: 13, anchor: start, weight: 600}
+        - {mark: label, at: [570, 52], text: "HIGH FIDELITY", token: text.secondary, size: 13, anchor: end, weight: 600}
+        - {mark: rect, at: [70, 92], w: {ref: b_cost, scale: 5.0}, h: 44, token: accent.primary, fill_opacity: 0.85, radius: 6}
+        - {mark: label, at: [70, 82], text: "Leakage & cloning pressure", token: text.primary, size: 14, anchor: start, weight: 600}
+        - {mark: rect, at: [70, 178], w: {ref: a_cost, scale: 5.0}, h: 44, token: accent.support, fill_opacity: 0.85, radius: 6}
+        - {mark: label, at: [70, 168], text: "Distribution drift", token: text.primary, size: 14, anchor: start, weight: 600}
+        - {mark: rect, at: [70, 274], w: 500, h: 4, token: line.rule, radius: 2}
+        - {mark: label, at: [70, 304], text: "10% fidelity", token: text.secondary, size: 12, anchor: start}
+        - {mark: label, at: [320, 304], text: "50% balanced", token: text.secondary, size: 12, anchor: middle}
+        - {mark: label, at: [570, 304], text: "90% fidelity", token: text.secondary, size: 12, anchor: end}
+        - {mark: handle, at: [{ref: fidelity_weight, offset: 7.5, scale: 625}, 276], r: 14, token: accent.primary}
+      samples:
+        - {id: sample:privacy, label: Privacy & diversity first, set: {fidelity_weight: 0.2, baseline_tension: 60}}
+        - {id: sample:balanced, label: Balanced compromise, set: {fidelity_weight: 0.5, baseline_tension: 60}}
+        - {id: sample:fidelity, label: Fidelity first, set: {fidelity_weight: 0.85, baseline_tension: 60}}
+
+  - id: method-selection
+    form: decision-surface
+    role: anchor
+    status: build
+    question: Given the data I already have and my primary bottleneck, which generation and evaluation pattern should I use?
+    caption: Matching your starting data and primary bottleneck to the right synthetic data pattern.
+    alt: >-
+      A 3-by-3 decision matrix crossing starting data (Almost none, Partial or wrong
+      form, and Full real dataset) against primary bottleneck (Evaluation & testing,
+      Rare cases & format, and Privacy & sharing). Each cell names the recommended
+      generation pattern and checkable anchor—for example, backward generation with
+      replay gates for agent evaluation with no data, real-photo editing with
+      multi-signal filters for rare cases, passage holdouts for document Q&A, and
+      relational tabular diffusion with TSTR and membership inference attacks for
+      private data sharing.
+    evidence:
+      status: illustrative
+    placement_note: Placed at the end of Section 1.8 ("How do you know it's good?"), synthesizing Sections 1.7 and 1.8 before the four case studies.
+    content:
+      title: Match your starting data and bottleneck to a method
+      axes:
+        x:
+          label: Primary bottleneck
+          values: [Evaluation & testing, Rare cases & format, Privacy & sharing]
+        y:
+          label: Starting data
+          values: [Almost none, Partial or wrong form, Full real dataset]
+      default: {x: Evaluation & testing, y: Almost none}
+      cells:
+        - x: Evaluation & testing
+          y: Almost none
+          recommendation: Generator chain + replay gate
+          rationale: Generate backward from verifiable ground truth (DB rows, tools, policy) and verify every task by code replay.
+          evidence: Case study 1 (Agent benchmark)
+        - x: Rare cases & format
+          y: Almost none
+          recommendation: Constrained chain + rubric judge
+          rationale: Decompose into personas and constraints, ground in domain schemas, and verify with self-consistency and experts.
+          evidence: Section 1.7 & 1.8
+        - x: Privacy & sharing
+          y: Almost none
+          recommendation: Schema-driven proxy
+          rationale: Without real records to protect, synthesize from domain rules and validate physical bounds and schema invariants.
+          evidence: Section 1.7
+        - x: Evaluation & testing
+          y: Partial or wrong form
+          recommendation: Hold out passages, test first
+          rationale: Split source documents before generating, build a failure-mode test set, and score with a fixed judge.
+          evidence: Case study 4 (SLM alignment)
+        - x: Rare cases & format
+          y: Partial or wrong form
+          recommendation: Edit real data + multi-signal gate
+          rationale: Keep real context fixed, vary the rare object or format, and gate with soft VLM scores plus hard box rules.
+          evidence: Case study 3 (Rare-case images)
+        - x: Privacy & sharing
+          y: Partial or wrong form
+          recommendation: Redact & transform + privacy audit
+          rationale: Strip identifiers, transform format or style, and audit outputs with nearest-neighbor distance and leakage checks.
+          evidence: Section 1.7 & 1.8
+        - x: Evaluation & testing
+          y: Full real dataset
+          recommendation: Stratified holdout + stress tests
+          rationale: Freeze a real test split first, then synthesize targeted edge-case perturbations to probe failure modes.
+          evidence: Section 1.8
+        - x: Rare cases & format
+          y: Full real dataset
+          recommendation: Conditional sampling on tail classes
+          rationale: Train an in-domain generator and oversample rare strata, checking class balance and downstream utility on real data.
+          evidence: Section 1.7
+        - x: Privacy & sharing
+          y: Full real dataset
+          recommendation: Train generator + TSTR & MIA
+          rationale: Fit a purpose-built model (e.g., tabular diffusion), score fidelity and TSTR utility, and red-team with membership inference.
+          evidence: Case study 2 (Tabular synthesis)
+
+  - id: rare-image-loop
+    form: stage-flow
+    role: support
+    status: external
+    question: How does the rare-case image pipeline edit, annotate, judge, and retry candidates?
+    caption: The rare-case image generation loop with retry. Each candidate is edited, auto-annotated, and judged by a multi-signal gate before being accepted, retried with a new variation and seed, or rejected.
+    alt: >-
+      A four-stage horizontal flow diagram of the rare-case image generation loop:
+      (1) Real scene—sample an ordinary street photo from Mapillary Vistas;
+      (2) Edit—insert the rare object using FLUX.2 Klein and structured variation axes;
+      (3) Annotate—detect and box the inserted object with YOLO-World;
+      (4) Judge—check VLM fidelity, CLIP safe zone, and box placement rules.
+      From Judge, green and amber branches lead to Accept (add to synthetic training
+      pool, target 100/class) and Reject (drop after retry budget is spent), while a
+      pink feedback arrow loops from Judge back to Edit labeled "Retry: next prompt
+      variation + new seed."
+    evidence:
+      status: illustrative
+    placement_note: 'Replaces Figure 6 in Section 4.3 ("Filter: realistic is not the same as usable").'
+    content:
+      assets:
+        still: figures/rare_image_loop.png
+
+  - id: detector-results
+    form: comparison-callback
+    role: anchor
+    status: build
+    question: Did adding accepted synthetic images actually improve the object detector on held-out real photos?
+    caption: YOLOv8n detector performance on held-out real images (30 per class) comparing real-only training against adding 50% of the accepted synthetic pool.
+    alt: >-
+      A before-and-after bar chart comparing YOLOv8n trained on real images only versus
+      real plus 50% of the accepted synthetic pool, evaluated on 30 held-out real images
+      per class. Overall mAP50 rose from 0.155 to 0.176 (+0.021) and Traffic cone AP50
+      rose from 0.245 to 0.321 (+0.076), while Trash bin AP50 dropped from 0.065 to
+      0.032 (-0.033) despite trash bins having a 72% filter acceptance rate.
+    evidence:
+      status: measured
+      sources:
+        - "Part 4.4, YOLOv8n fine-tuned on Mapillary Vistas v2 extract (30 held-out real images per class, single run)"
+      note: "Exploratory results on 30 test images per class; adding 100% of the synthetic pool reverted mAP50 to 0.158."
+    placement_note: 'Replaces Figure 7 in Section 4.4 ("Evaluate: does the detector actually improve?"), immediately after the training mix table.'
+    content:
+      title: Adding 50% synthetic images helped cones, not bins
+      measures:
+        - label: Overall mAP50
+          tone: gain
+          before: {label: Real only, value: 0.155, display: "0.155"}
+          after: {label: Real + 50% synthetic, value: 0.176, display: "0.176"}
+          delta: "+0.021"
+        - label: Traffic cone AP50
+          tone: gain
+          before: {label: Real only, value: 0.245, display: "0.245"}
+          after: {label: Real + 50% synthetic, value: 0.321, display: "0.321"}
+          delta: "+0.076"
+        - label: Trash bin AP50
+          tone: cost
+          before: {label: Real only, value: 0.065, display: "0.065"}
+          after: {label: Real + 50% synthetic, value: 0.032, display: "0.032"}
+          delta: "-0.033"
+      notes:
+        - "Evaluated on 30 held-out real images per class; single training run per mix (exploratory)."
+        - "Trash bins had a 72% filter acceptance rate vs. 29% for cones, showing filter pass rate does not guarantee downstream utility."
+
+  - id: slm-data-loop
+    form: stage-flow
+    role: support
+    status: external
+    question: What is the end-to-end data loop for specializing a small language model on trusted documents?
+    caption: The eight-step data loop for specializing a small model. Build the held-out test and baseline first, then generate, fine-tune, re-run the same test, and feed remaining failure modes back into generation.
+    alt: >-
+      A two-row, eight-stage flow diagram of the small language model specialization
+      loop. Row 1: (1) Pick domain—CFPB and SEC documents; (2) Build test set—hold out
+      paragraphs and write failure-mode questions; (3) Run baseline—score the untrained
+      0.5B student; (4) Judge scores—grade answers on 4 axes with a fixed Gemini judge.
+      Row 2: (5) Generate data—write passage-grounded Q&A pairs and filter them;
+      (6) Fine-tune—train a 4-bit LoRA adapter (SFT or DPO); (7) Re-run test—evaluate
+      on the same 60 items; (8) Compare scores—measure gains by failure mode against
+      baseline. A pink feedback arrow connects Compare scores back to Generate data,
+      labeled "Target remaining failure modes in the next generation round."
+    evidence:
+      status: illustrative
+    placement_note: 'Replaces Figure 8 in Part 5 ("Case study 4. Teaching a small model a document it must get right").'
+    content:
+      assets:
+        still: figures/slm_data_loop.png
+
+  - id: slm-sft-results
+    form: comparison-callback
+    role: anchor
+    status: build
+    question: Where did synthetic SFT data move the needle most for the 0.5B small language model?
+    caption: Qwen2.5-0.5B-Instruct judge scores (1–5 scale) on 60 held-out CFPB and SEC questions before and after supervised fine-tuning on the filtered strategy mix.
+    alt: >-
+      A before-and-after bar chart comparing the untrained 4-bit Qwen2.5-0.5B-Instruct
+      control against the model fine-tuned on 135 filtered strategy Q&A pairs, scored
+      1 to 5 by Gemini 3.5 Flash on 60 held-out questions. Correctness rose from 3.03
+      to 4.31 (+1.28), Factual plausibility from 3.30 to 4.67 (+1.37), Coherence from
+      4.55 to 4.98 (+0.43), Instruction following from 4.52 to 4.84 (+0.32), and the
+      overall average from 3.85 to 4.70 (+0.85).
+    evidence:
+      status: measured
+      sources:
+        - "Part 5.5, Qwen2.5-0.5B-Instruct (4-bit LoRA) scored by Gemini 3.5 Flash on 60 held-out CFPB/SEC questions"
+      note: "Back-translation SFT tied on overall average (4.70) with higher correctness (4.53) and factual plausibility (4.96)."
+    placement_note: 'Placed in Section 5.5 ("Evaluate: read the same test, by failure mode"), right after the metric table.'
+    content:
+      title: Synthetic SFT lifted factual scores by over 1.2 points
+      measures:
+        - label: Factual plausibility
+          tone: gain
+          before: {label: Untrained control, value: 3.30, display: "3.30 / 5"}
+          after: {label: Filtered strategy SFT, value: 4.67, display: "4.67 / 5"}
+          delta: "+1.37"
+        - label: Correctness
+          tone: gain
+          before: {label: Untrained control, value: 3.03, display: "3.03 / 5"}
+          after: {label: Filtered strategy SFT, value: 4.31, display: "4.31 / 5"}
+          delta: "+1.28"
+        - label: Overall average
+          tone: gain
+          before: {label: Untrained control, value: 3.85, display: "3.85 / 5"}
+          after: {label: Filtered strategy SFT, value: 4.70, display: "4.70 / 5"}
+          delta: "+0.85"
+        - label: Coherence
+          tone: gain
+          before: {label: Untrained control, value: 4.55, display: "4.55 / 5"}
+          after: {label: Filtered strategy SFT, value: 4.98, display: "4.98 / 5"}
+          delta: "+0.43"
+        - label: Instruction following
+          tone: gain
+          before: {label: Untrained control, value: 4.52, display: "4.52 / 5"}
+          after: {label: Filtered strategy SFT, value: 4.84, display: "4.84 / 5"}
+          delta: "+0.32"
+      notes:
+        - "Scores are 1–5 from Gemini 3.5 Flash on 60 held-out questions (single run, 135 training pairs)."
+        - "Back-translation SFT (36 pairs) tied on overall average at 4.70."
+
+  - id: same-loop-dials
+    form: stage-flow
+    role: anchor
+    status: external
+    question: How does the same five-step loop configure differently across all four case studies?
+    caption: Same five-step loop, different dials. All four case studies follow Define, Generate, Filter, Evaluate, and Scale, configured by starting data and priority dials.
+    alt: >-
+      A four-row comparison diagram showing how all four case studies map onto the same
+      five-step loop (1. Define, 2. Generate, 3. Filter, 4. Evaluate, 5. Scale):
+      Agent benchmark (dials: diversity, fidelity, quality), Tabular synthesis (dials:
+      utility, fidelity, privacy), Rare-case images (dials: coverage, fidelity, quality),
+      and QA for a small model (dials: quality, coverage, utility). Each row details
+      the concrete method at each of the five stages.
+    evidence:
+      status: illustrative
+    placement_note: 'Replaces Figure 10 in Part 6 ("What the four cases teach together").'
+    content:
+      assets:
+        still: figures/same_loop_dials.png

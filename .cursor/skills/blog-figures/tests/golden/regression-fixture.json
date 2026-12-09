@@ -1,0 +1,19 @@
+{
+  "font": "OpenSans-Variable.ttf",
+  "assets": {
+    "before-after/still.png": "4a96fa052c17d1fb46b1a18115ad2cf195ac2a03e7bc6c896c8695d935873768",
+    "before-after/text-alternative.txt": "c0200997acdc556a792960530337ea086d68e2a53c4e60c1602e5480157e6e0f",
+    "choose-a-store/still.png": "2ac5df9e4704b65d0fed1d5f8ffd9e96c62fe12977bdf89e9f6a18947c27ca4e",
+    "choose-a-store/text-alternative.txt": "16cd1fa4ae941db85eab7cb9525e3fd208d1c8c7fd5b8c8c66d691ce960e36fd",
+    "ingest-path/still.png": "9af4adf02a5649c1bb77a9bc605a361521dbeebe056f5839c97ef75ead690c79",
+    "ingest-path/text-alternative.txt": "3a22087fc3b0a0ed0febb3360d92fde2eb988c5fabe360c5f9b6584513ebc17f",
+    "two-dials/animation.svg": "010648401c01eeacc13fdb08fee49fcdd80f53b82b1bc0c08329fbbc4c748106",
+    "two-dials/animation.webp": "cc6d97967b70dbbab536f64ef9b7d3e80476d8b2cbc46233065085dfdc163c7e",
+    "two-dials/still.png": "d87308292eac9901d4ace85dd79d1450963ded61bcdd3e0cd6c00f527651536a",
+    "two-dials/text-alternative.txt": "f74b52ebaf20430c072f118bfd876a3d3791dce0042a243e0eb6d2930d4f94af",
+    "two-sets/animation.svg": "f350e699a21b05c002b05de22f6001d6ff513ba1732f17b3f5086ca9a13d5493",
+    "two-sets/animation.webp": "3128a0bdbabc6497fbc77da48705a7df8f2b4291867992db49d2377d55d3d548",
+    "two-sets/still.png": "47cdc6b358a12ba8e549e7a54d7438b48f5a3b804d0d1257d9459f5c86cbf570",
+    "two-sets/text-alternative.txt": "f1db04fa73fb9e4768b463203a1e7b7425ad2c4dfdd0defb2cdd9407286d45b4"
+  }
+}

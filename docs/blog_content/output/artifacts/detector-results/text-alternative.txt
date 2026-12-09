@@ -1,0 +1,7 @@
+Adding 50% synthetic images helped cones, not bins.
+
+- Overall mAP50: Real only 0.155, Real + 50% synthetic 0.176 (+0.021)
+- Traffic cone AP50: Real only 0.245, Real + 50% synthetic 0.321 (+0.076)
+- Trash bin AP50: Real only 0.065, Real + 50% synthetic 0.032 (-0.033)
+- Evaluated on 30 held-out real images per class; single training run per mix (exploratory).
+- Trash bins had a 72% filter acceptance rate vs. 29% for cones, showing filter pass rate does not guarantee downstream utility.

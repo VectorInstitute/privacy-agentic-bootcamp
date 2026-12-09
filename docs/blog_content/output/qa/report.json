@@ -1,0 +1,107 @@
+{
+  "version": 1,
+  "project": ".",
+  "summary": {
+    "errors": 0,
+    "warnings": 0,
+    "artifacts": 8
+  },
+  "findings": [],
+  "artifacts": [
+    {
+      "id": "generation-loop",
+      "form": "stage-flow",
+      "status": "external",
+      "still": {
+        "width": 2000,
+        "height": 960
+      },
+      "alt_chars": 505,
+      "component": true,
+      "a11y": {
+        "violations": 0,
+        "focusables": 5
+      }
+    },
+    {
+      "id": "dial-tradeoff",
+      "form": "component",
+      "status": "build",
+      "still": {
+        "width": 2000,
+        "height": 1643
+      },
+      "alt_chars": 380,
+      "component": true,
+      "a11y": {
+        "violations": 0,
+        "focusables": 2
+      }
+    },
+    {
+      "id": "method-selection",
+      "form": "decision-surface",
+      "status": "build",
+      "still": {
+        "width": 2000,
+        "height": 1120
+      },
+      "alt_chars": 558,
+      "component": true,
+      "a11y": {
+        "violations": 0,
+        "focusables": 9
+      }
+    },
+    {
+      "id": "rare-image-loop",
+      "form": "stage-flow",
+      "status": "external",
+      "still": {
+        "width": 2000,
+        "height": 920
+      },
+      "alt_chars": 623
+    },
+    {
+      "id": "detector-results",
+      "form": "comparison-callback",
+      "status": "build",
+      "still": {
+        "width": 2000,
+        "height": 927
+      },
+      "alt_chars": 394
+    },
+    {
+      "id": "slm-data-loop",
+      "form": "stage-flow",
+      "status": "external",
+      "still": {
+        "width": 2000,
+        "height": 1180
+      },
+      "alt_chars": 707
+    },
+    {
+      "id": "slm-sft-results",
+      "form": "comparison-callback",
+      "status": "build",
+      "still": {
+        "width": 2000,
+        "height": 1367
+      },
+      "alt_chars": 442
+    },
+    {
+      "id": "same-loop-dials",
+      "form": "stage-flow",
+      "status": "external",
+      "still": {
+        "width": 2000,
+        "height": 1460
+      },
+      "alt_chars": 448
+    }
+  ]
+}

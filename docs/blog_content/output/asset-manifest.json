@@ -1,0 +1,377 @@
+{
+  "manifest_version": 2,
+  "generator": "blog-figures 0.1.0",
+  "generated": "2026-12-09T15:32:54.238930+00:00",
+  "publication": {
+    "title": "Overcoming the data bottleneck with synthetic data",
+    "date": "2026-12-09",
+    "category": "AI Engineering",
+    "standfirst": "What we learned about generating, judging, and trusting synthetic data across 14 industry proofs of concept."
+  },
+  "manuscript": {
+    "path": "../synthetic_data_blog.md",
+    "sha256": "1ad374a6569d41e8d6e710f0baafc5e60de16b5104ba59fdf8744546978ea25a",
+    "bytes": 55302
+  },
+  "header": {
+    "assets": {
+      "html": {
+        "path": "header/header.html",
+        "sha256": "d9bdb1954932a45bf1c3784b917a2f36308b0b57d582de1c47cbaf3cf574b566",
+        "bytes": 42598
+      },
+      "poster": {
+        "path": "header/poster.png",
+        "sha256": "1a83847ec2a0a2edbf1c30a68aae9d3b77983bf88bba7272cf768dc2a142d486",
+        "bytes": 778805
+      },
+      "poster_webp": {
+        "path": "header/poster.webp",
+        "sha256": "fe4186a2a75cd1f8bc79b0e24dd6f1ce5225c5d30233348febd32f88e60bbacf",
+        "bytes": 113712
+      },
+      "text": {
+        "path": "header/text-alternative.txt",
+        "sha256": "9ca06ed5e2d5766c9780300501ef27e5427cd5dd7b47bc6739c18ae7cf7dc81b",
+        "bytes": 277
+      }
+    }
+  },
+  "artifacts": [
+    {
+      "id": "generation-loop",
+      "figure": 1,
+      "form": "stage-flow",
+      "role": "anchor",
+      "status": "external",
+      "question": "What are the five steps of a synthetic data pipeline, and where is the value actually created?",
+      "caption": "The five-step synthetic data generation and evaluation loop. Generation is only one step of five; evaluation results feed back into generation before scaling.",
+      "alt": "A five-stage horizontal flow diagram of the synthetic data loop: (1) Define\u2014set the downstream task and inventory your seed data; (2) Generate\u2014choose the method and build a chain of generators; (3) Filter\u2014drop obviously bad samples with automated gates; (4) Evaluate\u2014score the dataset on the dials your task needs; (5) Scale\u2014generate at volume only after evaluation passes. A pink feedback arrow connects Evaluate (step 4) back to Generate (step 2), labeled \"Evaluation results feed back into generation.\"",
+      "placement_note": "Replaces Figure 1 in Section 1.5 (\"The loop\"), immediately after \"Across very different projects (text, tables, images, agents) we kept seeing the same five-step pattern.\"",
+      "evidence": {
+        "status": "illustrative",
+        "sources": [],
+        "note": ""
+      },
+      "states": [],
+      "authoritative": "still",
+      "assets": {
+        "still": {
+          "path": "../figures/generation_loop_with_feedback.png",
+          "sha256": "5be6e8d7c7ece212f7627bba3dc608c576e38de9a6e5659b7a98c7900eedd790",
+          "bytes": 66160
+        }
+      }
+    },
+    {
+      "id": "dial-tradeoff",
+      "figure": 2,
+      "form": "component",
+      "role": "anchor",
+      "status": "build",
+      "question": "Why can't you maximize fidelity and privacy (or tail diversity) at the same time?",
+      "caption": "Turning up fidelity pulls against privacy and tail diversity. Drag the emphasis handle to see how prioritizing one dial raises the cost on the other.",
+      "alt": "An interactive trade-off figure comparing fidelity emphasis against privacy and diversity risk across a continuous weight slider. At low fidelity weight, privacy and tail coverage are protected while distribution fidelity lags; at balanced weight, both dials sit in a middle zone; at high fidelity weight, distribution match is high but leakage risk and seed cloning rise sharply.",
+      "placement_note": "Replaces Figure 2 in Section 1.6 (\"The dials\"), immediately after the bullet list of dial tensions (\"You can't max them all, because some of them pull against each other\").",
+      "evidence": {
+        "status": "illustrative",
+        "sources": [],
+        "note": ""
+      },
+      "states": [
+        {
+          "id": "sample:privacy",
+          "label": "Privacy & diversity first"
+        },
+        {
+          "id": "sample:balanced",
+          "label": "Balanced compromise"
+        },
+        {
+          "id": "sample:fidelity",
+          "label": "Fidelity first"
+        }
+      ],
+      "authoritative": "component",
+      "assets": {
+        "still": {
+          "path": "artifacts/dial-tradeoff/still.png",
+          "sha256": "77846d5e5a2500b44d39089342ce4949581390b507d000d732a88b5142385940",
+          "bytes": 184902
+        },
+        "component": {
+          "path": "artifacts/dial-tradeoff/component.html",
+          "sha256": "85ec6ed21147dbea3d1ba757a86b45315f39a1e9eb911218add222e0c7715231",
+          "bytes": 52251
+        },
+        "text": {
+          "path": "artifacts/dial-tradeoff/text-alternative.txt",
+          "sha256": "e0a1be4fc09d85a92afbc7410bc9ef1255d3be5f9cce659a069019b67b45f9d7",
+          "bytes": 477
+        }
+      }
+    },
+    {
+      "id": "method-selection",
+      "figure": 3,
+      "form": "decision-surface",
+      "role": "anchor",
+      "status": "build",
+      "question": "Given the data I already have and my primary bottleneck, which generation and evaluation pattern should I use?",
+      "caption": "Matching your starting data and primary bottleneck to the right synthetic data pattern.",
+      "alt": "A 3-by-3 decision matrix crossing starting data (Almost none, Partial or wrong form, and Full real dataset) against primary bottleneck (Evaluation & testing, Rare cases & format, and Privacy & sharing). Each cell names the recommended generation pattern and checkable anchor\u2014for example, backward generation with replay gates for agent evaluation with no data, real-photo editing with multi-signal filters for rare cases, passage holdouts for document Q&A, and relational tabular diffusion with TSTR and membership inference attacks for private data sharing.",
+      "placement_note": "Placed at the end of Section 1.8 (\"How do you know it's good?\"), synthesizing Sections 1.7 and 1.8 before the four case studies.",
+      "evidence": {
+        "status": "illustrative",
+        "sources": [],
+        "note": ""
+      },
+      "states": [
+        {
+          "id": "almost-none--evaluation---testing",
+          "label": "Starting data: Almost none \u00b7 Primary bottleneck: Evaluation & testing",
+          "description": "Generator chain + replay gate"
+        },
+        {
+          "id": "almost-none--rare-cases---format",
+          "label": "Starting data: Almost none \u00b7 Primary bottleneck: Rare cases & format",
+          "description": "Constrained chain + rubric judge"
+        },
+        {
+          "id": "almost-none--privacy---sharing",
+          "label": "Starting data: Almost none \u00b7 Primary bottleneck: Privacy & sharing",
+          "description": "Schema-driven proxy"
+        },
+        {
+          "id": "partial-or-wrong-form--evaluation---testing",
+          "label": "Starting data: Partial or wrong form \u00b7 Primary bottleneck: Evaluation & testing",
+          "description": "Hold out passages, test first"
+        },
+        {
+          "id": "partial-or-wrong-form--rare-cases---format",
+          "label": "Starting data: Partial or wrong form \u00b7 Primary bottleneck: Rare cases & format",
+          "description": "Edit real data + multi-signal gate"
+        },
+        {
+          "id": "partial-or-wrong-form--privacy---sharing",
+          "label": "Starting data: Partial or wrong form \u00b7 Primary bottleneck: Privacy & sharing",
+          "description": "Redact & transform + privacy audit"
+        },
+        {
+          "id": "full-real-dataset--evaluation---testing",
+          "label": "Starting data: Full real dataset \u00b7 Primary bottleneck: Evaluation & testing",
+          "description": "Stratified holdout + stress tests"
+        },
+        {
+          "id": "full-real-dataset--rare-cases---format",
+          "label": "Starting data: Full real dataset \u00b7 Primary bottleneck: Rare cases & format",
+          "description": "Conditional sampling on tail classes"
+        },
+        {
+          "id": "full-real-dataset--privacy---sharing",
+          "label": "Starting data: Full real dataset \u00b7 Primary bottleneck: Privacy & sharing",
+          "description": "Train generator + TSTR & MIA"
+        }
+      ],
+      "authoritative": "still",
+      "assets": {
+        "still": {
+          "path": "artifacts/method-selection/still.png",
+          "sha256": "0d65aed2b2fadffe2f4ad34d9f703e49220567d1426fd511c8acc19d483f485d",
+          "bytes": 93096
+        },
+        "component": {
+          "path": "artifacts/method-selection/component.html",
+          "sha256": "898007f76599dbe0150cf4a515d829fee3cf701bfb24570b671ec1e4627871d6",
+          "bytes": 14519
+        },
+        "text": {
+          "path": "artifacts/method-selection/text-alternative.txt",
+          "sha256": "454067f7b40324896603ef1d1006fbd13558f780ff424c72e0b7087d7efd1727",
+          "bytes": 2310
+        }
+      }
+    },
+    {
+      "id": "rare-image-loop",
+      "figure": 4,
+      "form": "stage-flow",
+      "role": "support",
+      "status": "external",
+      "question": "How does the rare-case image pipeline edit, annotate, judge, and retry candidates?",
+      "caption": "The rare-case image generation loop with retry. Each candidate is edited, auto-annotated, and judged by a multi-signal gate before being accepted, retried with a new variation and seed, or rejected.",
+      "alt": "A four-stage horizontal flow diagram of the rare-case image generation loop: (1) Real scene\u2014sample an ordinary street photo from Mapillary Vistas; (2) Edit\u2014insert the rare object using FLUX.2 Klein and structured variation axes; (3) Annotate\u2014detect and box the inserted object with YOLO-World; (4) Judge\u2014check VLM fidelity, CLIP safe zone, and box placement rules. From Judge, green and amber branches lead to Accept (add to synthetic training pool, target 100/class) and Reject (drop after retry budget is spent), while a pink feedback arrow loops from Judge back to Edit labeled \"Retry: next prompt variation + new seed.\"",
+      "placement_note": "Replaces Figure 6 in Section 4.3 (\"Filter: realistic is not the same as usable\").",
+      "evidence": {
+        "status": "illustrative",
+        "sources": [],
+        "note": ""
+      },
+      "states": [],
+      "authoritative": "still",
+      "assets": {
+        "still": {
+          "path": "../figures/rare_image_loop.png",
+          "sha256": "979ab441b12ef5e4121b309c0f54a4dd011c2bf489c3a22003277179fcc605cc",
+          "bytes": 95158
+        }
+      }
+    },
+    {
+      "id": "detector-results",
+      "figure": 5,
+      "form": "comparison-callback",
+      "role": "anchor",
+      "status": "build",
+      "question": "Did adding accepted synthetic images actually improve the object detector on held-out real photos?",
+      "caption": "YOLOv8n detector performance on held-out real images (30 per class) comparing real-only training against adding 50% of the accepted synthetic pool.",
+      "alt": "A before-and-after bar chart comparing YOLOv8n trained on real images only versus real plus 50% of the accepted synthetic pool, evaluated on 30 held-out real images per class. Overall mAP50 rose from 0.155 to 0.176 (+0.021) and Traffic cone AP50 rose from 0.245 to 0.321 (+0.076), while Trash bin AP50 dropped from 0.065 to 0.032 (-0.033) despite trash bins having a 72% filter acceptance rate.",
+      "placement_note": "Replaces Figure 7 in Section 4.4 (\"Evaluate: does the detector actually improve?\"), immediately after the training mix table.",
+      "evidence": {
+        "status": "measured",
+        "sources": [
+          "Part 4.4, YOLOv8n fine-tuned on Mapillary Vistas v2 extract (30 held-out real images per class, single run)"
+        ],
+        "note": "Exploratory results on 30 test images per class; adding 100% of the synthetic pool reverted mAP50 to 0.158."
+      },
+      "states": [
+        {
+          "id": "overall-map50",
+          "label": "Overall mAP50",
+          "description": "+0.021"
+        },
+        {
+          "id": "traffic-cone-ap50",
+          "label": "Traffic cone AP50",
+          "description": "+0.076"
+        },
+        {
+          "id": "trash-bin-ap50",
+          "label": "Trash bin AP50",
+          "description": "-0.033"
+        }
+      ],
+      "authoritative": "still",
+      "assets": {
+        "still": {
+          "path": "artifacts/detector-results/still.png",
+          "sha256": "7b22db6ff9e84b3244b2990d13c2641a9a1dbe7bcbf38db9c2db02fa254486ff",
+          "bytes": 64447
+        },
+        "text": {
+          "path": "artifacts/detector-results/text-alternative.txt",
+          "sha256": "85a3a275e0d330b3d3b8d3e565cfc02ad3dd460870ed867635dde6bc510549fb",
+          "bytes": 490
+        }
+      }
+    },
+    {
+      "id": "slm-data-loop",
+      "figure": 6,
+      "form": "stage-flow",
+      "role": "support",
+      "status": "external",
+      "question": "What is the end-to-end data loop for specializing a small language model on trusted documents?",
+      "caption": "The eight-step data loop for specializing a small model. Build the held-out test and baseline first, then generate, fine-tune, re-run the same test, and feed remaining failure modes back into generation.",
+      "alt": "A two-row, eight-stage flow diagram of the small language model specialization loop. Row 1: (1) Pick domain\u2014CFPB and SEC documents; (2) Build test set\u2014hold out paragraphs and write failure-mode questions; (3) Run baseline\u2014score the untrained 0.5B student; (4) Judge scores\u2014grade answers on 4 axes with a fixed Gemini judge. Row 2: (5) Generate data\u2014write passage-grounded Q&A pairs and filter them; (6) Fine-tune\u2014train a 4-bit LoRA adapter (SFT or DPO); (7) Re-run test\u2014evaluate on the same 60 items; (8) Compare scores\u2014measure gains by failure mode against baseline. A pink feedback arrow connects Compare scores back to Generate data, labeled \"Target remaining failure modes in the next generation round.\"",
+      "placement_note": "Replaces Figure 8 in Part 5 (\"Case study 4. Teaching a small model a document it must get right\").",
+      "evidence": {
+        "status": "illustrative",
+        "sources": [],
+        "note": ""
+      },
+      "states": [],
+      "authoritative": "still",
+      "assets": {
+        "still": {
+          "path": "../figures/slm_data_loop.png",
+          "sha256": "bfd92e6ba38f67a633922536dab8013bb953dd29b498fd75360eeac73b740e2a",
+          "bytes": 97682
+        }
+      }
+    },
+    {
+      "id": "slm-sft-results",
+      "figure": 7,
+      "form": "comparison-callback",
+      "role": "anchor",
+      "status": "build",
+      "question": "Where did synthetic SFT data move the needle most for the 0.5B small language model?",
+      "caption": "Qwen2.5-0.5B-Instruct judge scores (1\u20135 scale) on 60 held-out CFPB and SEC questions before and after supervised fine-tuning on the filtered strategy mix.",
+      "alt": "A before-and-after bar chart comparing the untrained 4-bit Qwen2.5-0.5B-Instruct control against the model fine-tuned on 135 filtered strategy Q&A pairs, scored 1 to 5 by Gemini 3.5 Flash on 60 held-out questions. Correctness rose from 3.03 to 4.31 (+1.28), Factual plausibility from 3.30 to 4.67 (+1.37), Coherence from 4.55 to 4.98 (+0.43), Instruction following from 4.52 to 4.84 (+0.32), and the overall average from 3.85 to 4.70 (+0.85).",
+      "placement_note": "Placed in Section 5.5 (\"Evaluate: read the same test, by failure mode\"), right after the metric table.",
+      "evidence": {
+        "status": "measured",
+        "sources": [
+          "Part 5.5, Qwen2.5-0.5B-Instruct (4-bit LoRA) scored by Gemini 3.5 Flash on 60 held-out CFPB/SEC questions"
+        ],
+        "note": "Back-translation SFT tied on overall average (4.70) with higher correctness (4.53) and factual plausibility (4.96)."
+      },
+      "states": [
+        {
+          "id": "factual-plausibility",
+          "label": "Factual plausibility",
+          "description": "+1.37"
+        },
+        {
+          "id": "correctness",
+          "label": "Correctness",
+          "description": "+1.28"
+        },
+        {
+          "id": "overall-average",
+          "label": "Overall average",
+          "description": "+0.85"
+        },
+        {
+          "id": "coherence",
+          "label": "Coherence",
+          "description": "+0.43"
+        },
+        {
+          "id": "instruction-following",
+          "label": "Instruction following",
+          "description": "+0.32"
+        }
+      ],
+      "authoritative": "still",
+      "assets": {
+        "still": {
+          "path": "artifacts/slm-sft-results/still.png",
+          "sha256": "0ca1ffbe5c549044dad9a0d3d6750871c200d0cfd4657e2765106c539520e165",
+          "bytes": 90442
+        },
+        "text": {
+          "path": "artifacts/slm-sft-results/text-alternative.txt",
+          "sha256": "aabfb0de78419f308fff2638beadce585193a69e497c144b06af0181da70e4ab",
+          "bytes": 655
+        }
+      }
+    },
+    {
+      "id": "same-loop-dials",
+      "figure": 8,
+      "form": "stage-flow",
+      "role": "anchor",
+      "status": "external",
+      "question": "How does the same five-step loop configure differently across all four case studies?",
+      "caption": "Same five-step loop, different dials. All four case studies follow Define, Generate, Filter, Evaluate, and Scale, configured by starting data and priority dials.",
+      "alt": "A four-row comparison diagram showing how all four case studies map onto the same five-step loop (1. Define, 2. Generate, 3. Filter, 4. Evaluate, 5. Scale): Agent benchmark (dials: diversity, fidelity, quality), Tabular synthesis (dials: utility, fidelity, privacy), Rare-case images (dials: coverage, fidelity, quality), and QA for a small model (dials: quality, coverage, utility). Each row details the concrete method at each of the five stages.",
+      "placement_note": "Replaces Figure 10 in Part 6 (\"What the four cases teach together\").",
+      "evidence": {
+        "status": "illustrative",
+        "sources": [],
+        "note": ""
+      },
+      "states": [],
+      "authoritative": "still",
+      "assets": {
+        "still": {
+          "path": "../figures/same_loop_dials.png",
+          "sha256": "420b5191aae607f5c4169b3e06fa65b0f0f631ff3d6899e65aa9f5d634f9f639",
+          "bytes": 166392
+        }
+      }
+    }
+  ]
+}
